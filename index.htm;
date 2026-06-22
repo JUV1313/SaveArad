@@ -10,40 +10,15 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap');
         body { font-family: 'Assistant', sans-serif; background-color: #f8fafc; }
-        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; }
         @media (min-width: 768px) { .chart-container { height: 350px; } }
         .gradient-bg { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); }
-        .card { background: white; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); transition: transform 0.2s; }
+        .card { background: white; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); transition: transform 0.2s; }
         .card:hover { transform: translateY(-4px); }
         .stat-icon { font-size: 2rem; display: flex; align-items: center; justify-content: center; height: 3rem; width: 3rem; border-radius: 0.75rem; }
     </style>
 </head>
 <body class="text-slate-800">
-
-<!-- 
-    Plan & Narrative Summary:
-    1. Introduction: Establishing Arad's status as a city in transition.
-    2. Demographics & Economy: Visualizing the vulnerability of Arad (low wages, high youth population) which provides context for resource competition.
-    3. The Administrative Shift: A structured HTML mapping of key municipal portfolios given to the Haredi community.
-    4. Education Infrastructure: Visualizing the conversion of secular schools (Halamish, Avishur) to Gur Hasidim institutions.
-    5. The Shelter Crisis: A detailed breakdown of 90 public shelters and their current usage as synagogues/schools.
-    6. Political Landscape: A summary of the "Pragmatic Alliance" vs "Ideological Clash".
-
-    Visualization Justification:
-    - Demographic Comparison (Arad vs Israel): Chart.js Bar Chart - Effective for side-by-side metric comparison.
-    - HMO Distribution: Chart.js Donut Chart - Shows the massive 54.6% Maccabi dominance (identifying the Gur community).
-    - Shelter Usage Breakdown: Plotly.js Treemap/Pie - Shows composition of public assets.
-    - Education Timeline/Flow: Structured Tailwind HTML - Clearer than a complex chart for showing "Before vs After".
-
-    Palette Selection: "Brilliant Blues & Vibrant Accents"
-    - Primary: #1E40AF (Blue 700)
-    - Secondary: #3B82F6 (Blue 500)
-    - Highlight: #F59E0B (Amber 500)
-    - Contrast: #EF4444 (Red 500)
-
-    CRITICAL: NO SVG OR MERMAID JS USED. 
-    Charts render to Canvas. Icons are Unicode or CSS-based.
--->
 
 <header class="gradient-bg text-white py-12 px-6 shadow-xl mb-12">
     <div class="max-w-6xl mx-auto">
@@ -68,14 +43,12 @@
                 <div class="chart-container">
                     <canvas id="econChart"></canvas>
                 </div>
-                <p class="text-sm mt-4 text-slate-500 italic">הנתונים מראים פער של כ-24% בשכר הממוצע, מה שמגביר את התלות בשירותים עירוניים ומוסדות רווחה.</p>
             </div>
             <div class="card p-6">
                 <h3 class="text-xl font-bold mb-4 text-center">התפלגות מבוטחים בקופות חולים</h3>
                 <div class="chart-container">
                     <canvas id="hmoChart"></canvas>
                 </div>
-                <p class="text-sm mt-4 text-slate-500 italic">הדומיננטיות של קופת חולים מכבי משקפת את דפוסי ההצטרפות הקהילתיים של חסידות גור.</p>
             </div>
         </div>
     </section>
@@ -99,54 +72,14 @@
                 <p class="text-slate-600">קידום שכונה הומוגנית של 1,700 יח"ד עבור חסידות גור בצפון-מערב העיר.</p>
             </div>
         </div>
-        <p class="mt-8 text-lg bg-blue-50 p-6 rounded-lg border-r-4 border-blue-400">
-            תחת ממשל מעיין, תיקי המפתח המנהליים נמסרו לקואליציה החרדית. לוי יצחק גורדון מכהן כיו"ר ועדת כספים ומכרזים, מה שמאפשר שליטה הדוקה על זרימת המשאבים לפרויקטים מגזריים.
-        </p>
     </section>
 
     <section class="mb-16">
-        <h2 class="text-3xl font-bold mb-8 text-blue-800">חינוך וקהילה: המעבר מ"ממלכתי" ל"חרדי"</h2>
-        <div class="overflow-x-auto">
-            <table class="w-full bg-white rounded-xl shadow-sm overflow-hidden">
-                <thead class="bg-blue-600 text-white">
-                    <tr>
-                        <th class="p-4 text-right">הנכס המקורי</th>
-                        <th class="p-4 text-right">שימוש קודם (ממלכתי)</th>
-                        <th class="p-4 text-right">שימוש נוכחי (חרדי)</th>
-                        <th class="p-4 text-right">השלכה מרכזית</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-200">
-                    <tr>
-                        <td class="p-4 font-bold">בית ספר חלמיש</td>
-                        <td class="p-4">220 תלמידים בחינוך הכללי</td>
-                        <td class="p-4 bg-amber-50">בית ספר לבנות "החינוך העצמאי"</td>
-                        <td class="p-4 text-sm">פיזור התלמידים הכלליים ברחבי העיר.</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-bold">רחוב נורית 6</td>
-                        <td class="p-4">פרויקט היל"ה לנוער בסיכון</td>
-                        <td class="p-4 bg-amber-50">6 כיתות גן של חסידות גור</td>
-                        <td class="p-4 text-sm">פגיעה ברצף הטיפולי של נוער קצה.</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-bold">מועדונית אבישור</td>
-                        <td class="p-4">מענה טיפולי והזנה לילדי קצה</td>
-                        <td class="p-4 bg-amber-50">מוסדות חרדיים</td>
-                        <td class="p-4 text-sm">העברת המועדונית למקלט תת-קרקעי.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <p class="mt-4 text-sm text-slate-500 italic">מעיין צוטט: "אצלנו הרשת של גולדקנופף במקום הראשון".</p>
-    </section>
-
-    <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-8 text-blue-800">משבר המקלטים הציבוריים</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-                <h2 class="text-3xl font-bold mb-6 text-blue-800">משבר המקלטים הציבוריים</h2>
                 <p class="text-lg mb-6 leading-relaxed">
-                    נתוני מיפוי מראים כי מתוך כ-90 מקלטים ציבוריים, קרוב למחצית הוסבו לבתי כנסת ומוסדות לימוד. התושבים מדווחים על חסימת פתחי מילוט וציוד כבד המונע שימוש במקלטים בשעת חירום, בעוד העירייה אישרה הקצאה רשמית של 10 מקלטים נוספים.
+                    נתוני מיפוי מראים כי מתוך כ-90 מקלטים ציבוריים, קרוב למחצית הוסבו לבתי כנסת ומוסדות לימוד. התושבים מדווחים על חסימת פתחי מילוט וציוד כבד המונע שימוש במקלטים בשעת חירום.
                 </p>
                 <div class="flex gap-4">
                     <div class="flex-1 bg-red-100 p-4 rounded-lg border-r-4 border-red-500">
@@ -161,196 +94,49 @@
             </div>
             <div class="card p-6">
                 <h3 class="text-xl font-bold mb-4 text-center">ניצול מקלטים ציבוריים בערד</h3>
-                <div id="shelterChart" class="h-[400px]"></div>
+                <div id="shelterChart" class="h-[300px]"></div>
             </div>
-        </div>
-    </section>
-
-    <section class="mb-16 bg-slate-900 text-white p-12 rounded-3xl shadow-2xl overflow-hidden relative">
-        <div class="relative z-10">
-            <h2 class="text-3xl font-bold mb-6">סיכום: ברית פרגמטית מול עימות ערכי</h2>
-            <p class="text-xl font-light opacity-90 leading-relaxed mb-8">
-                למרות מסירת הנכסים, היחסים בין מעיין לחסידות גור מתוחים. מעיין, כסגן אלוף במילואים, יצא בחריפות נגד הפגנות הגיוס של החסידות באוגוסט 2025. מדובר ב"עסקת חילופין" קרה: קולות תמורת משאבים עירוניים, כאשר צביונה של ערד משתנה ללא היכר בתהליך מהיר ובלתי הפיך.
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white/10 p-6 rounded-xl border border-white/20">
-                    <h4 class="font-bold mb-2">הישגי הקהילה החרדית</h4>
-                    <ul class="text-sm space-y-2 opacity-80">
-                        <li>• שליטה בוועדות כספים ותכנון</li>
-                        <li>• שכונה חדשה (יהונתן)</li>
-                        <li>• הסבת מוסדות חינוך ממלכתיים</li>
-                    </ul>
-                </div>
-                <div class="bg-white/10 p-6 rounded-xl border border-white/20">
-                    <h4 class="font-bold mb-2">התנגשויות אידאולוגיות</h4>
-                    <ul class="text-sm space-y-2 opacity-80">
-                        <li>• משבר חוק הגיוס (אוגוסט 2025)</li>
-                        <li>• חסימת משאיות סיוע (סכסוך מול המשטרה)</li>
-                        <li>• עימותים מול שרי הליכוד בבג"ץ</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Analysis Assistant Section -->
-    <section id="ai-assistant" class="mb-16 card p-8 shadow-xl border-2 border-blue-200">
-        <h2 class="text-3xl font-bold mb-6 text-slate-800 flex items-center gap-2">
-            🤖 עוזר אנליסט AI
-        </h2>
-        <p class="text-slate-600 mb-6">יש לך שאלות על המדיניות בערד? שאל את ה-AI שלנו על הנתונים שמוצגים כאן.</p>
-        <div id="chat-history" class="space-y-4 mb-6 max-h-60 overflow-y-auto p-4 bg-slate-50 rounded-lg border border-slate-200">
-            <p class="text-slate-500 italic">התחל לשאול שאלות על המדיניות המוניציפלית בערד...</p>
-        </div>
-        <div class="flex gap-2">
-            <input type="text" id="user-input" placeholder="למשל: איך השתנו התיקים המוניציפליים?" class="flex-1 p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-slate-800">
-            <button onclick="askGemini()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-bold transition-all">שאל</button>
         </div>
     </section>
 
 </main>
 
-<footer class="bg-slate-200 py-8 text-center text-slate-600 border-t border-slate-300">
-    <p>© 2026 ניתוח מדיניות מוניציפלית - ערד. מבוסס על נתוני למ"ס, ביטוח לאומי ודיווחים מקומיים.</p>
-</footer>
-
 <script>
-    // Label wrapping utility
-    function wrapLabels(labels) {
-        return labels.map(label => {
-            if (label.length > 16) {
-                const words = label.split(' ');
-                let lines = [];
-                let currentLine = "";
-                words.forEach(word => {
-                    if ((currentLine + word).length > 16) {
-                        lines.push(currentLine.trim());
-                        currentLine = word + " ";
-                    } else {
-                        currentLine += word + " ";
-                    }
-                });
-                lines.push(currentLine.trim());
-                return lines;
-            }
-            return label;
-        });
-    }
-
-    const tooltipConfig = {
-        callbacks: {
-            title: function(tooltipItems) {
-                const item = tooltipItems[0];
-                let label = item.chart.data.labels[item.dataIndex];
-                if (Array.isArray(label)) {
-                    return label.join(' ');
-                } else {
-                    return label;
-                }
-            }
-        }
-    };
-
     // Chart 1: Economic Comparison
-    const ctxEcon = document.getElementById('econChart').getContext('2d');
-    new Chart(ctxEcon, {
+    new Chart(document.getElementById('econChart').getContext('2d'), {
         type: 'bar',
         data: {
-            labels: wrapLabels(['שכר ממוצע בערד', 'שכר ממוצע ארצי', 'שיעור משתכרי מינימום בערד', 'שיעור משתכרי מינימום ארצי']),
+            labels: ['שכר ערד', 'שכר ארצי', 'מינימום ערד', 'מינימום ארצי'],
             datasets: [{
-                label: 'נתונים (בש"ח / אחוזים)',
                 data: [11084, 14602, 29.9, 25.4],
                 backgroundColor: ['#3b82f6', '#1e40af', '#f59e0b', '#d97706'],
                 borderRadius: 8
             }]
         },
-        options: {
-            maintainAspectRatio: false,
-            plugins: { 
-                legend: { display: false },
-                tooltip: tooltipConfig
-            },
-            scales: {
-                y: { beginAtZero: true }
-            }
-        }
+        options: { maintainAspectRatio: false, plugins: { legend: { display: false } } }
     });
 
     // Chart 2: HMO Distribution
-    const ctxHmo = document.getElementById('hmoChart').getContext('2d');
-    new Chart(ctxHmo, {
+    new Chart(document.getElementById('hmoChart').getContext('2d'), {
         type: 'doughnut',
         data: {
-            labels: wrapLabels(['מכבי שירותי בריאות', 'כללית שירותי בריאות', 'קופות אחרות']),
+            labels: ['מכבי', 'כללית', 'אחרות'],
             datasets: [{
                 data: [54.6, 36.7, 8.7],
                 backgroundColor: ['#1e40af', '#3b82f6', '#cbd5e1']
             }]
         },
-        options: {
-            maintainAspectRatio: false,
-            plugins: {
-                tooltip: tooltipConfig
-            }
-        }
+        options: { maintainAspectRatio: false }
     });
 
-    // Chart 3: Shelter Usage (Plotly)
-    const shelterData = [{
+    // Chart 3: Shelter Usage
+    Plotly.newPlot('shelterChart', [{
         values: [43, 35, 12],
-        labels: ['בתי כנסת', 'מוסדות חינוך', 'שימושים אחרים/פנוי'],
+        labels: ['בתי כנסת', 'מוסדות חינוך', 'אחר/פנוי'],
         type: 'pie',
-        marker: {
-            colors: ['#1e40af', '#3b82f6', '#f59e0b']
-        },
-        textinfo: 'label+percent',
-        insidetextorientation: 'radial'
-    }];
-
-    const shelterLayout = {
-        height: 380,
-        margin: { t: 20, b: 20, l: 20, r: 20 },
-        showlegend: false,
-        paper_bgcolor: 'rgba(0,0,0,0)',
-        plot_bgcolor: 'rgba(0,0,0,0)'
-    };
-
-    Plotly.newPlot('shelterChart', shelterData, shelterLayout, {staticPlot: true});
-
-    // Gemini API integration
-    async function askGemini() {
-        const input = document.getElementById('user-input');
-        const history = document.getElementById('chat-history');
-        const query = input.value.trim();
-        if (!query) return;
-
-        // Display user message
-        history.innerHTML += `<p class="text-right text-blue-700"><strong>אתה:</strong> ${query}</p>`;
-        input.value = '';
-        history.scrollTop = history.scrollHeight;
-
-        const systemPrompt = "אתה אנליסט מומחה לפוליטיקה מוניציפלית בערד. עליך להסתמך על הנתונים המוצגים באינפוגרפיקה שלפניך ולענות באובייקטיביות, בדיוק, ובעברית בלבד.";
-        
-        try {
-            const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: query }] }],
-                    systemInstruction: { parts: [{ text: systemPrompt }] }
-                })
-            });
-            const result = await response.json();
-            const answer = result.candidates[0].content.parts[0].text;
-            
-            history.innerHTML += `<p class="text-right text-slate-700"><strong>AI:</strong> ${answer.replace(/\n/g, '<br>')}</p>`;
-            history.scrollTop = history.scrollHeight;
-        } catch (e) {
-            history.innerHTML += `<p class="text-red-500">שגיאה בתקשורת עם ה-API.</p>`;
-        }
-    }
+        marker: { colors: ['#1e40af', '#3b82f6', '#f59e0b'] }
+    }], { margin: { t: 20, b: 20, l: 20, r: 20 }, showlegend: false }, {staticPlot: true});
 </script>
 
 </body>
 </html>
-```
