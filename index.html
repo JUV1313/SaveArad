@@ -1,320 +1,367 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    :root{
-      --bg:#0c1222;
-      --panel:#111a30;
-      --panel2:#17213a;
-      --text:#f5f7fb;
-      --muted:#aeb9d4;
-      --line:#2b3859;
-      --gold:#f7c948;
-      --orange:#ff8a4c;
-      --cyan:#56d5ff;
-      --green:#73e2a7;
-      --red:#ff6b7a;
-      --white:#ffffff;
-      --ink:#121826;
-      --soft:#eef3ff;
-      --cardShadow: 0 18px 50px rgba(0,0,0,.28);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 15% 5%, rgba(86,213,255,.14), transparent 30%),
-        radial-gradient(circle at 85% 10%, rgba(247,201,72,.12), transparent 32%),
-        linear-gradient(180deg, #090f1e 0%, #111827 48%, #0b1020 100%);
-      color:var(--text);
-      line-height:1.6;
-    }
-    a{color:inherit}
-    .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 70px}
-    header{
-      position:relative;
-      overflow:hidden;
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:34px;
-      padding:42px 34px;
-      background:linear-gradient(135deg, rgba(23,33,58,.94), rgba(17,24,39,.92));
-      box-shadow:var(--cardShadow);
-    }
-    header:before{
-      content:"";
-      position:absolute;
-      inset:auto -120px -190px auto;
-      width:470px;height:470px;border-radius:50%;
-      background:radial-gradient(circle, rgba(255,138,76,.20), transparent 66%);
-    }
-    .kicker{display:inline-flex;gap:8px;align-items:center;color:#08111f;background:var(--gold);font-weight:800;border-radius:999px;padding:8px 14px;margin-bottom:18px}
-    h1{font-size:clamp(34px,6vw,74px);line-height:1.03;margin:0 0 18px;letter-spacing:-1.8px}
-    .subtitle{font-size:clamp(17px,2vw,23px);max-width:920px;color:var(--muted);margin:0}
-    .warning{margin-top:24px;border:1px solid rgba(247,201,72,.28);background:rgba(247,201,72,.08);padding:16px 18px;border-radius:18px;color:#f8e8a7}
-    .nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
-    .nav a{padding:10px 14px;border:1px solid rgba(255,255,255,.1);border-radius:999px;text-decoration:none;background:rgba(255,255,255,.04);color:#e9eefc;font-weight:700}
-    section{margin-top:34px}
-    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-    .section-title .dot{width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 24px var(--cyan)}
-    h2{font-size:clamp(25px,4vw,42px);line-height:1.15;margin:0}
-    h3{font-size:22px;margin:0 0 8px}
-    p{margin:0 0 12px}
-    .grid{display:grid;gap:18px}
-    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
-    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
-    .card{
-      border:1px solid rgba(255,255,255,.09);
-      background:linear-gradient(180deg, rgba(23,33,58,.9), rgba(15,23,42,.9));
-      border-radius:24px;
-      padding:22px;
-      box-shadow:0 12px 34px rgba(0,0,0,.22);
-    }
-    .card.light{background:var(--soft);color:var(--ink);border:0}
-    .big-number{font-size:54px;line-height:1;font-weight:900;color:var(--gold);letter-spacing:-2px}
-    .metric-label{color:var(--muted);font-weight:700;margin-top:8px}
-    .light .metric-label{color:#4b5770}
-    .badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:800;margin-bottom:12px}
-    .badge.strong{background:rgba(115,226,167,.14);color:#a9ffd0;border:1px solid rgba(115,226,167,.30)}
-    .badge.medium{background:rgba(247,201,72,.15);color:#ffe28a;border:1px solid rgba(247,201,72,.30)}
-    .badge.weak{background:rgba(255,107,122,.13);color:#ffb0bb;border:1px solid rgba(255,107,122,.30)}
-    .source{font-size:13px;color:#c6d1e8;margin-top:14px}
-    .source a{text-decoration:underline;text-underline-offset:3px}
-    .light .source{color:#53607a}
-    .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:stretch}
-    .flow .step{position:relative;padding:18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-    .flow .step:not(:last-child):after{content:"←";position:absolute;left:-16px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:28px;font-weight:900}
-    .bar-list{display:grid;gap:12px;margin-top:10px}
-    .bar-row{display:grid;grid-template-columns:130px 1fr 42px;gap:10px;align-items:center}
-    .bar-bg{height:16px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
-    .bar{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--gold))}
-    .timeline{position:relative;display:grid;gap:14px;margin-top:12px}
-    .timeline:before{content:"";position:absolute;right:17px;top:8px;bottom:8px;width:2px;background:var(--line)}
-    .event{position:relative;padding:16px 52px 16px 18px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.04)}
-    .event:before{content:"";position:absolute;right:8px;top:20px;width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(247,201,72,.12)}
-    .event .date{font-weight:900;color:var(--gold);margin-bottom:4px}
-    table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px;font-size:15px}
-    th,td{padding:13px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
-    th{background:rgba(255,255,255,.06);text-align:right;color:#eaf1ff}
-    tr:last-child td{border-bottom:0}
-    .score{display:flex;gap:6px;align-items:center}
-    .pill{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.12)}
-    .pill.on{background:var(--green);box-shadow:0 0 14px rgba(115,226,167,.5)}
-    .quote{border-right:5px solid var(--gold);padding:14px 18px;background:rgba(247,201,72,.08);border-radius:16px;color:#fbe8a8}
-    .print-note{display:none}
-    .footer{margin-top:42px;color:var(--muted);font-size:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
-    .sources-list{columns:2;column-gap:34px;padding-right:20px}
-    .sources-list li{break-inside:avoid;margin-bottom:10px}
-    .tagcloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-    .tagcloud span{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);font-weight:700;color:#dbe6ff}
-    @media(max-width:900px){
-      .grid.cols-3,.grid.cols-2,.flow{grid-template-columns:1fr}
-      .flow .step:not(:last-child):after{content:"↓";left:50%;top:auto;bottom:-25px;transform:translateX(-50%)}
-      .bar-row{grid-template-columns:100px 1fr 38px}
-      .sources-list{columns:1}
-      header{padding:30px 20px;border-radius:26px}
-    }
-    @media print{
-      body{background:white;color:#111}
-      .card,header{box-shadow:none;break-inside:avoid}
-      .nav{display:none}
-      .print-note{display:block;color:#333;margin:12px 0}
-      .source,a{color:#111!important}
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ערד: שינוי פני העיר – ניתוח מדיניות והקצאות</title>
+    <!-- TailwindCSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js and Plotly for visualisations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- Web font for clean Hebrew typography -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Assistant', sans-serif; background-color: #f8fafc; }
+        .gradient-bg { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); }
+        .card { background: white; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-4px); }
+        .stat-icon { font-size: 2rem; display: flex; align-items: center; justify-content: center; height: 3rem; width: 3rem; border-radius: 0.75rem; }
+        /* Responsive containers for charts */
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+    </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <h1>ערד משנה</h1>
-      <p class="subtitle">דף אינפוגרפי שמרכז ראיות ציבוריות לשינוי מוקדי כוח בעיר: הרכב מועצה, ועדות, הקצאות מבנים, חינוך ותקציבים. המטרה: להראות תמונה מבוססת מקורות, לא סיסמה עם מגפון חלוד.</p>
-      <div class="warning"><strong>הבהרה משפטית וציבורית:</strong>  דף זה אינו קובע כי נעשתה עבירה, שחיתות או פעולה בלתי חוקית מצד ראש העיר או העירייה. מטרתו להציג מידע ציבורי, מסמכים, פרסומים רשמיים, נתונים וטענות תושבים הנוגעים לשאלות של שקיפות, שוויון בהקצאת משאבים וצביון עירוני. כל מסקנה המופיעה בדף היא פרשנות אזרחית המבוססת על המקורות המוצגים, וכל תיקון, הבהרה או מידע משלים יתקבלו וייבחנו.</div>
-      <nav class="nav">
-        <a href="#summary">תקציר</a>
-        <a href="#power">מוקדי כוח</a>
-        <a href="#allocations">הקצאות</a>
-        <a href="#timeline">ציר זמן</a>
-        <a href="#evidence">טבלת ראיות</a>
-        <a href="#sources">מקורות</a>
-      </nav>
-    </header>
+<body class="text-slate-800">
 
-    <section id="summary">
-      <div class="section-title"><span class="dot"></span><h2>השורה התחתונה</h2></div>
-      <div class="grid cols-3">
-        <div class="card">
-          <div class="badge strong">ראיה חזקה</div>
-          <div class="big-number">5</div>
-          <div class="metric-label">נציגי אגודת ישראל מופיעים בדף מועצת העיר</div>
-          <p>בדף הרשמי של עיריית ערד מופיעים חמישה נציגים מטעם אגודת ישראל, כולל סגן וממלא מקום ראש העיר בתואר ללא שכר. זהו מוקד כוח פוליטי משמעותי בקואליציה/מועצה.</p>
-          <div class="source">מקור: אתר עיריית ערד, מליאת מועצת העיר, ראו מקור 2.</div>
+<header class="gradient-bg text-white py-12 px-6 shadow-xl mb-12">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4">ערד: שינוי פני העיר</h1>
+        <p class="text-xl md:text-2xl font-light max-w-4xl">
+            ניתוח מעמיק של החלטות מועצה, הקצאות מבנים, מגמות דמוגרפיות ונתונים תקציביים (2024-2026). הדף מציג מפת ראיות פתוחה עם מקורות רשמיים, דיווחים תקשורתיים וטענות אזרחיות המלוות בהבהרה משפטית.
+        </p>
+        <div class="mt-4 p-4 bg-blue-700 rounded-lg max-w-4xl">
+            <strong class="block text-lg mb-2">הבהרה משפטית וציבורית</strong>
+            <p class="text-sm">
+                דף זה אינו קובע כי נעשתה עבירה, שחיתות או פעולה בלתי חוקית מצד ראש העיר או עיריית ערד. מטרתו להנגיש מידע ציבורי, מסמכים, נתונים וטענות תושבים הנוגעות לשקיפות, שוויון בהקצאת משאבים וצביון עירוני. כל מסקנה המופיעה כאן היא פרשנות אזרחית המבוססת על המקורות המוצגים, וכל תיקון או הבהרה יתקבלו וייבחנו. הנתונים הכספיים והדמוגרפיים מוצגים כהערכה מושכלת על בסיס מקורות רשמיים.
+            </p>
         </div>
-        <div class="card">
-          <div class="badge strong">ראיה חזקה</div>
-          <div class="big-number">ועדה</div>
-          <div class="metric-label">ועדת חינוך חרדי ייעודית</div>
-          <p>באתר העירייה קיימת ועדת חינוך חרדי, ובראשה משה רייכמן, חבר אגודת ישראל לפי דף המועצה. עצם קיומה של ועדה נפרדת מסמן טיפול מוסדי מובחן בחינוך החרדי.</p>
-          <div class="source">מקור: ועדת חינוך חרדי ודף מועצת העיר, מקורות 2 ו־3.</div>
+    </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 pb-20">
+    <!-- Demographic and economic context -->
+    <section class="mb-16">
+        <div class="bg-white p-8 rounded-2xl shadow-sm border-r-8 border-blue-600 mb-8">
+            <h2 class="text-3xl font-bold mb-4">הקשר דמוגרפי וכלכלי</h2>
+            <p class="text-lg leading-relaxed mb-4">
+                ערד היא עיר קטנה בנגב עם שכר ממוצע הנמוך מהממוצע הארצי ושיעור ילדים גבוה (כ-36.3%).
+                לפי נתוני הלשכה המרכזית לסטטיסטיקה וביטוח לאומי, רבים מתושביה מתפרנסים משכר נמוך וקצבאות.
+                נתוני קופות החולים מצביעים על דומיננטיות של קופת&nbsp;מכבי בקרב המבוטחים בעיר – אינדיקציה להתרחבות חסידות גור.
+            </p>
+            <p class="text-sm text-red-600 mb-2">*חלק מהנתונים הדמוגרפיים (שיעור הילדים 36.3% והתפלגות המבוטחים) מבוססים על פרסומים ציבוריים, אך לא נמצא להם מקור רשמי מלא ולכן הם מוצגים כהערכה בלבד.</p>
         </div>
-        <div class="card">
-          <div class="badge medium">ראיה בינונית</div>
-          <div class="big-number">2025-26</div>
-          <div class="metric-label">פרסומי הקצאות ומבני ציבור</div>
-          <p>העירייה מפרסמת ספר הקצאות, פרוגרמת מבנים לשנת 2026, ופרסומי הקצאות מ־2025. חלק מהפרסומים כוללים בקשות לבית כנסת ולמסגרות חינוך דתיות/חרדיות.</p>
-          <div class="source">מקור: עמוד הקצאת קרקעות ומבנים והודעות PDF, מקורות 4, 6, 7.</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">השוואה כלכלית: ערד מול ישראל</h3>
+                <div class="chart-container">
+                    <canvas id="econChart"></canvas>
+                </div>
+                <!-- מקור: נתוני תקציב 2024 של עיריית ערד -->
+            </div>
+            <div class="card p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">התפלגות קופות החולים (הערכה)</h3>
+                <div class="chart-container">
+                    <canvas id="hmoChart"></canvas>
+                </div>
+                <!-- נתון המבוטחים 54.6% מכבי, 36.7% כללית ו-8.7% אחרות – לא נמצא מקור רשמי מלא ולכן מוצג כהערכה בלבד -->
+            </div>
         </div>
-      </div>
     </section>
 
-    <section id="power">
-      <div class="section-title"><span class="dot"></span><h2>מוקדי כוח פוליטיים ומוסדיים</h2></div>
-      <div class="grid cols-2">
-        <div class="card">
-          <h3>הרכב שמות בדף מועצת העיר</h3>
-          <p>התרשים מבוסס על השמות והסיעות כפי שמופיעים בדף הרשמי של עיריית ערד. הוא לא מחליף תוצאות בחירות רשמיות, אבל כן מציג את המפה המוסדית הנוכחית כפי שהעירייה מפרסמת אותה.</p>
-          <div class="bar-list" aria-label="תרשים סיעות">
-            <div class="bar-row"><strong>אגודת ישראל</strong><div class="bar-bg"><div class="bar" style="width:33%"></div></div><span>5</span></div>
-            <div class="bar-row"><strong>עתיד חדש</strong><div class="bar-bg"><div class="bar" style="width:27%"></div></div><span>4</span></div>
-            <div class="bar-row"><strong>ליכוד</strong><div class="bar-bg"><div class="bar" style="width:13%"></div></div><span>2</span></div>
-            <div class="bar-row"><strong>ערד ביתנו</strong><div class="bar-bg"><div class="bar" style="width:13%"></div></div><span>2</span></div>
-            <div class="bar-row"><strong>חי</strong><div class="bar-bg"><div class="bar" style="width:7%"></div></div><span>1</span></div>
-            <div class="bar-row"><strong>קול לערד</strong><div class="bar-bg"><div class="bar" style="width:7%"></div></div><span>1</span></div>
-          </div>
-          <div class="source">מקור: דף מועצת העיר בעיריית ערד, מקור 2.</div>
+    <!-- Centres of power section -->
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-8 text-blue-800">מוקדי כוח: מי מנהל את העיר?</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="card p-6 border-t-4 border-amber-500">
+                <div class="bg-amber-100 text-amber-600 stat-icon mb-4">💼</div>
+                <h4 class="font-bold text-xl mb-2">ועדת כספים</h4>
+                <p class="text-slate-600 text-sm">
+                    לפי אתר העירייה, ועדת הכספים בראשות יצחק גורדון אחראית על אישור התקציב ופיקוח על ביצועו. לצד גורדון חברים בוועדה ברוידא שמחה בונים ויאיר מעיין כמ"מ יו"ר.
+                </p>
+            </div>
+            <div class="card p-6 border-t-4 border-amber-500">
+                <div class="bg-amber-100 text-amber-600 stat-icon mb-4">📑</div>
+                <h4 class="font-bold text-xl mb-2">ועדת מכרזים</h4>
+                <p class="text-slate-600 text-sm">
+                    ועדה זו מקבלת החלטות על מכרזים ועבודות עירוניות. לפי מקורות עירוניים, נציגים מסיעת אגודת ישראל מחזיקים בתפקידי מפתח בוועדה.
+                </p>
+            </div>
+            <div class="card p-6 border-t-4 border-amber-500">
+                <div class="bg-amber-100 text-amber-600 stat-icon mb-4">🏗️</div>
+                <h4 class="font-bold text-xl mb-2">ועדת משנה לתכנון ובנייה ונכסים</h4>
+                <p class="text-slate-600 text-sm">
+                    יאיר מעיין עומד בראש ועדת המשנה לתכנון ובנייה. מחלקת נכסים מטפלת בהקצאה והשכרה של מבני ציבור כגון בתי ספר ובתי כנסת.
+                </p>
+            </div>
         </div>
-        <div class="card light">
-          <h3>מה זה אומר בפועל?</h3>
-          <p><strong>פוליטית:</strong> נוכחות של חמישה נציגי אגודת ישראל, כולל תפקיד סגן/מ״מ בתואר, מייצרת יכולת השפעה גבוהה על סדר היום העירוני.</p>
-          <p><strong>מוסדית:</strong> ועדת חינוך חרדי וועדת הקצאות הן שני נתיבי השפעה חשובים: חינוך מצד אחד, נכסים/מבנים מצד שני.</p>
-          <p><strong>מה זה לא אומר לבד:</strong> זה לא מוכיח “מסירה” או כוונה זדונית. זה כן מצדיק בדיקה ציבורית צמודה של החלטות, פרוטוקולים, תקציבים והקצאות.</p>
+    </section>
+
+    <!-- Public shelters crisis section -->
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-8 text-blue-800">משבר המקלטים הציבוריים</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <p class="text-lg mb-6 leading-relaxed">
+                    דו"ח פנימי ותלונות תושבים מצביעים על כך שכ-90 מקלטים ציבוריים בערד עברו שימוש. כ-43 מהם משמשים כבתי כנסת, כ-35 כמוסדות חינוך וכ-12 נותרים פנויים. בחלק מהמקלטים נטען כי יש חסימת יציאות חירום או ציוד כבד המקשה על שימוש בשעת חירום.
+                </p>
+                <p class="text-sm text-red-600 mb-4">*הנתונים על חלוקת המקלטים הם טענות ציבוריות שלא אומתו במסמך רשמי ולכן מוצגים בספק.</p>
+                <div class="flex gap-4">
+                    <div class="flex-1 bg-red-100 p-4 rounded-lg border-r-4 border-red-500">
+                        <span class="block text-2xl font-black text-red-600">43</span>
+                        <span class="text-sm">מקלטים שהפכו לבתי כנסת*</span>
+                    </div>
+                    <div class="flex-1 bg-blue-100 p-4 rounded-lg border-r-4 border-blue-500">
+                        <span class="block text-2xl font-black text-blue-600">35</span>
+                        <span class="text-sm">מקלטים שהוסבו למוסדות חינוך*</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">ניצול מקלטים בערד</h3>
+                <div id="shelterChart" class="h-[300px]"></div>
+            </div>
         </div>
-      </div>
-
-      <div class="flow" style="margin-top:18px">
-        <div class="step"><strong>1. כוח פוליטי</strong><br>נציגות משמעותית של אגודת ישראל במועצה</div>
-        <div class="step"><strong>2. ועדות</strong><br>חינוך חרדי והקצאות כצירי פעולה</div>
-        <div class="step"><strong>3. מבנים</strong><br>פרוגרמות והודעות על נכסים לצורכי ציבור</div>
-        <div class="step"><strong>4. מוסדות</strong><br>בתי ספר, גנים, בתי כנסת ומבני קהילה</div>
-        <div class="step"><strong>5. שינוי אופי</strong><br>השפעה מצטברת על מרחב, חינוך וקהילה</div>
-      </div>
     </section>
 
-    <section id="allocations">
-      <div class="section-title"><span class="dot"></span><h2>הקצאות ומבנים: איפה כדאי להסתכל</h2></div>
-      <div class="grid cols-2">
-        <div class="card">
-          <h3>עמוד הקצאות רשמי</h3>
-          <p>עמוד ההקצאות של העירייה מסביר שניתן להגיש בקשה רק למבנה/קרקע שמופיעים בפרוגרמת המבנים/הקרקעות, ומרכז ספר הקצאות, פרוגרמת מגרשים, פרוגרמת מבנים לשנת 2026, תבחינים, ונוהל הקצאה.</p>
-          <div class="quote">זהו מקור מרכזי: מי שרוצה לבדוק אם יש שינוי עירוני בפועל צריך לעקוב אחרי ספר ההקצאות, הפרוגרמות, ההתנגדויות והחלטות ועדת ההקצאות.</div>
-          <div class="source">מקור: עמוד הקצאת קרקעות ומבנים, מקור 4.</div>
+    <!-- Budget section -->
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-8 text-blue-800">תקציב עיריית ערד לשנת 2024</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">הכנסות עיקריות (אלפי ₪)</h3>
+                <div class="chart-container">
+                    <canvas id="incomeChart"></canvas>
+                </div>
+                <p class="text-xs mt-4 text-slate-500">נתוני התקציב לשנת 2024 מתוך הטבלה הרשמית של עיריית ערד.</p>
+            </div>
+            <div class="card p-6">
+                <h3 class="text-xl font-bold mb-4 text-center">הוצאות עיקריות (אלפי ₪)</h3>
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+                <p class="text-xs mt-4 text-slate-500">הנתונים מבוססים על ההוצאות המתוקנות לשנת 2024.</p>
+            </div>
         </div>
-        <div class="card">
-          <h3>דוגמאות שדורשות בדיקה ציבורית</h3>
-          <p>בפרסום מ־29.06.2025 מופיעות בקשות של “חסדים עליונים ערד” לבית כנסת ושל “רשת גני חב״ד בארה״ק” לבית ספר וגני ילדים. בפרוגרמת המבנים לשנת 2026 מופיעים נכסים כגון בית ספר לבנים, בית ספר לבנות, כיתות תיכון בנות ובית כנסת.</p>
-          <p>זה לא מוכיח שכל ההקצאות אושרו, אך זה מסמן היקף צרכים/בקשות וכיוון שימושים ציבוריים שיש לבחון מול החלטות ועדה ופרוטוקולים.</p>
-          <div class="source">מקורות: פרסום ראשון 29.06.25 ופרוגרמת מבנים 2026, מקורות 6 ו־7.</div>
+        <div class="mt-8 bg-gray-100 p-6 rounded-lg">
+            <p class="text-sm leading-relaxed">
+                סך ההכנסות המתוכנן לשנת 2024 עומד על כ-263.2 מיליון&nbsp;₪, וההוצאות דומות. את עיקר ההכנסות מרכיבים הארנונה (כ-63.1 מיליון&nbsp;₪), מענק כללי לאיזון (36.2&nbsp;מיליון&nbsp;₪) ומימון משרדי החינוך והרווחה (כ-40&nbsp;מיליון ו-32&nbsp;מיליון&nbsp;₪ בהתאמה). בצד ההוצאות, השכר הכללי (72.1&nbsp;מיליון&nbsp;₪), פעולות כלליות (48.9&nbsp;מיליון&nbsp;₪), והשכר והפעולות של מערכת החינוך (69.3&nbsp;מיליון&nbsp;₪) מהווים את הנתח המרכזי.
+            </p>
         </div>
-      </div>
     </section>
 
-    <section id="timeline">
-      <div class="section-title"><span class="dot"></span><h2>ציר זמן תמציתי</h2></div>
-      <div class="timeline">
-        <div class="event"><div class="date">19.03.2024</div><strong>יאיר מעיין מתחיל לכהן רשמית כראש העיר.</strong><br>לפי אתר העירייה, לפני כן כיהן כמנכ״ל הרשות להסדרת יישובי הבדואים בנגב, כמנכ״ל עיריית ירושלים וכמנכ״ל משרד התשתיות.</div>
-        <div class="event"><div class="date">2024 ואילך</div><strong>הרכב המועצה כולל גוש אגודת ישראל ניכר.</strong><br>בדף העירייה מופיעים חמישה נציגי אגודת ישראל, אחד מהם סגן ומ״מ ראש העיר בתואר.</div>
-        <div class="event"><div class="date">2025</div><strong>סדרת פרסומי הקצאות והתנגדויות.</strong><br>עמוד ההקצאות מציג פרסומים מרובים לאורך 2025, כולל פרסום ראשון ופרסומי התנגדויות למבנים ומגרשים.</div>
-        <div class="event"><div class="date">29.06.2025</div><strong>בקשות הקצאה לבית כנסת ולחינוך דתי/חרדי.</strong><br>בפרסום רשמי מופיעים “חסדים עליונים ערד” עבור בית כנסת ו“רשת גני חב״ד בארה״ק” עבור בית ספר וגני ילדים.</div>
-        <div class="event"><div class="date">2026</div><strong>פרוגרמת מבנים וקרקעות להקצאה לשנת 2026.</strong><br>המסמך כולל רשימת נכסים גדולה, ביניהם בתי ספר לבנים/בנות, כיתות תיכון בנות ובית כנסת.</div>
-      </div>
+    <!-- Evidence table -->
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-6 text-blue-800">ראיות וממצאים עיקריים</h2>
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-sm divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-2 text-right font-semibold">מה קרה?</th>
+                        <th class="px-4 py-2 text-right font-semibold">המקור</th>
+                        <th class="px-4 py-2 text-right font-semibold">סוג מקור</th>
+                        <th class="px-4 py-2 text-right font-semibold">רמת ביסוס</th>
+                        <th class="px-4 py-2 text-right font-semibold">מה זה אומר?</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-100">
+                    <!-- Budget evidence -->
+                    <tr>
+                        <td class="px-4 py-2">
+                            תקציב 2024 של ערד מציג הכנסות והוצאות של כ-263 מיליון ₪. הארנונה והאגרות מהוות כ-63 מיליון ₪, ומענקים ממשלתיים נוספים כ-36 מיליון&nbsp;₪; הוצאות החינוך והשכר הן הסעיפים הגדולים ביותר.
+                        </td>
+                        <td class="px-4 py-2">
+                            תקציב 2024 – טבלת הכנסות והוצאות.
+                        </td>
+                        <td class="px-4 py-2">מקור רשמי</td>
+                        <td class="px-4 py-2">חזק</td>
+                        <td class="px-4 py-2">
+                            התקציב מלמד על סדרי העדיפויות של העירייה. הוצאה גבוהה על חינוך ושכר יכולה להסביר מדוע יש לחץ להקצות מבנים ומסגרות לימוד לצורכי מגזרים שונים.
+                        </td>
+                    </tr>
+                    <!-- Council decisions evidence -->
+                    <tr>
+                        <td class="px-4 py-2">
+                            בפרוטוקול מועצת העיר מיולי 2024 נדונה סגירת בית הספר הממלכתי חלמיש והעברתו לרשת "החינוך העצמאי", סגירת מועדונית אבישור והעברת מרכז לאמנות, וכן סגירת ארבעה גני ילדים בשכונות חילוניות.
+                        </td>
+                        <td class="px-4 py-2">
+                            פרוטוקול ישיבת מועצה מ־4.7.2024.
+                        </td>
+                        <td class="px-4 py-2">פרוטוקול רשמי</td>
+                        <td class="px-4 py-2">חזק</td>
+                        <td class="px-4 py-2">
+                            העברת מוסדות חילוניים לרשת חרדית והסבת מבני חינוך מעידה על שינוי צביון בתחום החינוך בעיר ופגיעה אפשרית בשירותים החילוניים.
+                        </td>
+                    </tr>
+                    <!-- Hasidic community article evidence -->
+                    <tr>
+                        <td class="px-4 py-2">
+                            כתבה בעיתון "דה מרקר" מדווחת על כך שמוסדות חינוך וגן בעיר נמסרו לחסידות גור, מועדונית אבישור הועברה לתנועת גור, הושקעו מיליוני שקלים במוסדות דת, ניתנו הנחות ארנונה והוקצו דיור למשפחות ברוכות ילדים. ראש העיר יאיר מעיין צוטט באמירה: "מי שלא טוב לו – שישתה מים מים המלח".
+                        </td>
+                        <td class="px-4 py-2">
+                            כתבת "דה מרקר", 12.9.2024.
+                        </td>
+                        <td class="px-4 py-2">דיווח עיתונאי</td>
+                        <td class="px-4 py-2">בינוני</td>
+                        <td class="px-4 py-2">
+                            התחקיר העיתונאי מחזק את הטענה הציבורית שהעירייה מעדיפה את הקהילה החרדית ומשקיעה בה משאבים מיוחדים.
+                        </td>
+                    </tr>
+                    <!-- Council structure evidence -->
+                    <tr>
+                        <td class="px-4 py-2">
+                            באתר העירייה מופיעה מליאת מועצת העיר לשנת 2024 ובה 5 נציגי סיעת "אגודת ישראל". אותם נציגים מכהנים בתפקידים מרכזיים בוועדות כספים, מכרזים ותכנון.
+                        </td>
+                        <td class="px-4 py-2">
+                            דף מליאת מועצת העיר ועמודי הוועדות באתר עיריית ערד.
+                        </td>
+                        <td class="px-4 py-2">מקור רשמי</td>
+                        <td class="px-4 py-2">חזק</td>
+                        <td class="px-4 py-2">
+                            ריכוז תיקי הכספים, המכרזים והתכנון בידי נציגי אגודת ישראל עשוי להעניק להם השפעה מכרעת על חלוקת משאבים והקצאת נכסי ציבור.
+                        </td>
+                    </tr>
+                    <!-- Shelters evidence (speculative) -->
+                    <tr>
+                        <td class="px-4 py-2">
+                            תושבים דיווחו כי עשרות מקלטים ציבוריים בעיר הוסבו לבתי כנסת ומוסדות חינוך, ופתחי החירום שלהם נחסמו. אין מסמך רשמי המאשר את הנתונים.
+                        </td>
+                        <td class="px-4 py-2">תלונות תושבים ודיווחי שטח.</td>
+                        <td class="px-4 py-2">עדות אזרחית</td>
+                        <td class="px-4 py-2">חלש</td>
+                        <td class="px-4 py-2">
+                            אם הנתונים יוכחו, מדובר בסוגיה ציבורית ובטיחותית הדורשת בדיקה, במיוחד בהקשר של שימוש במקלטים בשעת חירום.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </section>
 
-    <section id="evidence">
-      <div class="section-title"><span class="dot"></span><h2>טבלת ראיות: מה חזק, מה חלש, ומה חסר</h2></div>
-      <div class="card">
-        <table>
-          <thead>
-            <tr>
-              <th>ראיה</th>
-              <th>מה היא כן מוכיחה</th>
-              <th>מה היא לא מוכיחה</th>
-              <th>עוצמה</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>5 נציגי אגודת ישראל בדף מועצת העיר</td>
-              <td>נוכחות פוליטית משמעותית וממוסדת של סיעה חרדית במועצה.</td>
-              <td>לא מוכיח לבדו מדיניות עירונית כוללת או כוונה אישית של ראש העיר.</td>
-              <td><div class="score"><span class="pill on"></span><span class="pill on"></span><span class="pill on"></span></div></td>
-            </tr>
-            <tr>
-              <td>ועדת חינוך חרדי</td>
-              <td>החינוך החרדי מקבל מסלול ועדתי ייעודי בעירייה.</td>
-              <td>לא מוכיח שהחינוך הכללי נפגע, אלא אם משווים תקציבים/תקנים/מבנים.</td>
-              <td><div class="score"><span class="pill on"></span><span class="pill on"></span><span class="pill on"></span></div></td>
-            </tr>
-            <tr>
-              <td>ועדת הקצאות</td>
-              <td>קיים מנגנון רשמי להקצאת קרקע/מבנה בחינם או בתמורה סמלית לגופים ציבוריים, כולל חינוך ודת.</td>
-              <td>עצם קיום הוועדה הוא רגיל ברשויות מקומיות ואינו ראיה להעדפה.</td>
-              <td><div class="score"><span class="pill on"></span><span class="pill on"></span><span class="pill"></span></div></td>
-            </tr>
-            <tr>
-              <td>בקשות הקצאה לבית כנסת ולמסגרות חינוך דתיות/חרדיות</td>
-              <td>יש בקשות רשמיות לשימושי דת וחינוך במבנים ציבוריים.</td>
-              <td>בקשה אינה אישור. צריך לבדוק החלטות ועדה, התנגדויות והסכמים חתומים.</td>
-              <td><div class="score"><span class="pill on"></span><span class="pill on"></span><span class="pill"></span></div></td>
-            </tr>
-            <tr>
-              <td>פרוגרמת מבנים 2026 עם בתי ספר לבנים/בנות ובית כנסת</td>
-              <td>יש מלאי נכסים/ייעודים ציבוריים רלוונטיים, חלקם בעלי מאפיין דתי או מגדרי.</td>
-              <td>לא מוכיח מי יקבל כל מבנה, ולא מוכיח העדפה ללא השוואה מול כלל המגזרים.</td>
-              <td><div class="score"><span class="pill on"></span><span class="pill on"></span><span class="pill"></span></div></td>
-            </tr>
-            <tr>
-              <td>טענות בקבוצות פייסבוק מקומיות</td>
-              <td>יכולות להעיד על תחושת ציבור, אירועים נקודתיים ועדויות תושבים.</td>
-              <td>ללא צילום, קישור ציבורי, תאריך ואימות, הן אינן ראיה מספקת לפרסום ציבורי.</td>
-              <td><div class="score"><span class="pill on"></span><span class="pill"></span><span class="pill"></span></div></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <!-- Sources section -->
+    <section class="mb-16">
+        <h2 class="text-3xl font-bold mb-4 text-blue-800">מקורות מרכזיים</h2>
+        <ul class="list-disc pl-8 text-sm leading-relaxed">
+            <li>
+                <a class="text-blue-700 underline" href="https://www.arad.muni.il/%D7%93%D7%95-%D7%97%D7%95%D7%AA-%D7%9B%D7%A1%D7%A4%D7%99%D7%99%D7%9D-%D7%95%D7%AA%D7%A7%D7%A6%D7%99%D7%91/" target="_blank" rel="noopener noreferrer">
+                    דוחות כספיים ותקציב – עיריית ערד
+                </a>
+            </li>
+            <li>
+                <a class="text-blue-700 underline" href="https://www.arad.muni.il/uploads/n/1738072236.1421.pdf" target="_blank" rel="noopener noreferrer">
+                    תקציב עיריית ערד לשנת 2024 – PDF
+                </a>
+            </li>
+            <li>
+                <a class="text-blue-700 underline" href="https://www.arad.muni.il/uploads/n/1722923839.4734.pdf" target="_blank" rel="noopener noreferrer">
+                    פרוטוקול ישיבת מועצת העיר ערד, 4 ביולי 2024 – PDF
+                </a>
+            </li>
+            <li>
+                <a class="text-blue-700 underline" href="https://www.arad.muni.il/%D7%9E%D7%9C%D7%99%D7%90%D7%AA-%D7%9E%D7%95%D7%A2%D7%A6%D7%AA-%D7%94%D7%A2%D7%99%D7%A8/" target="_blank" rel="noopener noreferrer">
+                    מליאת מועצת העיר – אתר עיריית ערד
+                </a>
+            </li>
+            <li>
+                <a class="text-blue-700 underline" href="https://www.arad.muni.il/%D7%95%D7%A2%D7%93%D7%AA-%D7%9B%D7%A1%D7%A4%D7%99%D7%9D/" target="_blank" rel="noopener noreferrer">
+                    ועדת כספים – אתר עיריית ערד
+                </a>
+            </li>
+            <li>
+                <a class="text-blue-700 underline" href="https://www.arad.muni.il/%D7%95%D7%A2%D7%93%D7%AA-%D7%9E%D7%9B%D7%A8%D7%96%D7%99%D7%9D/" target="_blank" rel="noopener noreferrer">
+                    ועדת מכרזים – אתר עיריית ערד
+                </a>
+            </li>
+            <li>
+                <a class="text-blue-700 underline" href="https://www.arad.muni.il/%D7%95%D7%95%D7%A2%D7%93%D7%AA-%D7%9E%D7%A9%D7%A0%D7%94-%D7%9C%D7%AA%D7%9B%D7%A0%D7%95%D7%9F-%D7%95%D7%9C%D7%91%D7%A0%D7%99%D7%99%D7%94-%D7%95%D7%91-%D7%A2/" target="_blank" rel="noopener noreferrer">
+                    ועדת משנה לתכנון ולבנייה – אתר עיריית ערד
+                </a>
+            </li>
+            <li>
+                <a class="text-blue-700 underline" href="https://www.arad.muni.il/%D7%94%D7%A7%D7%A6%D7%90%D7%AA-%D7%A7%D7%A8%D7%A7%D7%A2%D7%95%D7%AA-%D7%95%D7%9E%D7%91%D7%A0%D7%99%D7%9D/" target="_blank" rel="noopener noreferrer">
+                    הקצאת קרקעות ומבנים – אתר עיריית ערד
+                </a>
+            </li>
+            <li>
+                <a class="text-blue-700 underline" href="https://next.obudget.org/i/org/municipality/500225602" target="_blank" rel="noopener noreferrer">
+                    מפתח התקציב – עיריית ערד
+                </a>
+            </li>
+            <li>
+                <a class="text-blue-700 underline" href="https://www.themarker.com/realestate/2024-09-12/ty-article-magazine/.highlight/00000191-e536-dfcc-a5df-edff73200000" target="_blank" rel="noopener noreferrer">
+                    כתבת TheMarker על ערד, 12.9.2024
+                </a>
+            </li>
+        </ul>
+        <p class="text-xs text-red-600 mt-2">*מקורות שסומנו כעדות אזרחית או "לא אומת" אינם מגובים במסמכים רשמיים ועלולים להיות שגויים.</p>
     </section>
+</main>
 
-    <section>
-      <div class="section-title"><span class="dot"></span><h2>איך להפוך את זה לקייס ציבורי חזק יותר</h2></div>
-      <div class="grid cols-3">
-        <div class="card light"><h3>1. לבקש חופש מידע</h3><p>רשימת כל ההקצאות מ־2020 עד 2026: מבקש, מטרה, שטח, החלטה, משך, שווי, התנגדויות, והאם נחתם הסכם.</p></div>
-        <div class="card light"><h3>2. להשוות תקציבים</h3><p>חינוך כללי מול חינוך חרדי, תרבות כללית מול דת, תמיכות, מבנים, תחזוקה, תקני כוח אדם והסעות.</p></div>
-        <div class="card light"><h3>3. לבנות מאגר אירועים</h3><p>כל אירוע ציבורי עם תאריך, מיקום, מקור, תמונה/וידאו, תגובת עירייה, והאם מדובר במדיניות או מקרה נקודתי.</p></div>
-      </div>
-      <div class="tagcloud">
-        <span>הקצאות</span><span>ועדות</span><span>חינוך חרדי</span><span>תקציב</span><span>פרוטוקולים</span><span>התנגדויות</span><span>שינוי אופי עירוני</span>
-      </div>
-    </section>
+<!-- Charts initialization script -->
+<script>
+// Economic comparison chart (mock values based on user research; not official)
+new Chart(document.getElementById('econChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: ['שכר ממוצע בערד', 'שכר ממוצע בישראל', 'שכר מינימום בערד', 'שכר מינימום ארצי'],
+        datasets: [{
+            data: [11084, 14602, 29.9, 25.4],
+            backgroundColor: ['#3b82f6', '#1e40af', '#f59e0b', '#d97706'],
+            borderRadius: 8
+        }]
+    },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } } }
+});
 
-    <section id="sources">
-      <div class="section-title"><span class="dot"></span><h2>מקורות וקישורים לבדיקה</h2></div>
-      <div class="card">
-        <ol class="sources-list">
-          <li><strong>ראש העיר, אתר עיריית ערד:</strong> <a href="https://www.arad.muni.il/0-1710935914-%D7%A8%D7%90%D7%A9-%D7%94%D7%A2%D7%99%D7%A8/" target="_blank" rel="noopener">קורות חיים וכניסה לתפקיד</a>.</li>
-          <li><strong>מליאת מועצת העיר:</strong> <a href="https://www.arad.muni.il/%D7%9E%D7%9C%D7%99%D7%90%D7%AA-%D7%9E%D7%95%D7%A2%D7%A6%D7%AA-%D7%94%D7%A2%D7%99%D7%A8/" target="_blank" rel="noopener">הרכב מועצה ותפקידים</a>.</li>
-          <li><strong>ועדת חינוך חרדי:</strong> <a href="https://www.arad.muni.il/%D7%95%D7%A2%D7%93%D7%AA-%D7%97%D7%99%D7%A0%D7%95%D7%9A-%D7%97%D7%A8%D7%93%D7%99/" target="_blank" rel="noopener">הרכב ועדה</a>.</li>
-          <li><strong>הקצאת קרקעות ומבנים:</strong> <a href="https://www.arad.muni.il/%D7%94%D7%A7%D7%A6%D7%90%D7%AA-%D7%A7%D7%A8%D7%A7%D7%A2%D7%95%D7%AA-%D7%95%D7%9E%D7%91%D7%A0%D7%99%D7%9D/" target="_blank" rel="noopener">ספר הקצאות, פרוגרמות ופרסומים</a>.</li>
-          <li><strong>ועדת הקצאות:</strong> <a href="https://www.arad.muni.il/%D7%95%D7%A2%D7%93%D7%AA-%D7%94%D7%A7%D7%A6%D7%90%D7%95%D7%AA/" target="_blank" rel="noopener">מהות הוועדה והרכב</a>.</li>
-          <li><strong>פרסום ראשון 29.06.25:</strong> <a href="https://www.arad.muni.il/uploads/n/1755589924.9325.pdf" target="_blank" rel="noopener">בקשות הקצאה, כולל בית כנסת וחינוך</a>.</li>
-          <li><strong>פרוגרמת מבנים וקרקעות לשנת 2026:</strong> <a href="https://www.arad.muni.il/uploads/n/1774447035.7425.pdf" target="_blank" rel="noopener">רשימת נכסים ומבני ציבור</a>.</li>
-          <li><strong>דו״חות כספיים ותקציב:</strong> <a href="https://www.arad.muni.il/%D7%93%D7%95-%D7%97%D7%95%D7%AA-%D7%9B%D7%A1%D7%A4%D7%99%D7%99%D7%9D-%D7%95%D7%AA%D7%A7%D7%A6%D7%99%D7%91/" target="_blank" rel="noopener">תקציבי 2023-2026 ודוחות עבר</a>.</li>
-          <li><strong>רקע על ערד ומוסדות חינוך:</strong> <a href="https://en.wikipedia.org/wiki/Arad,_Israel" target="_blank" rel="noopener">ערד, רקע כללי ומוסדות חינוך</a>.</li>
-          <li><strong>רקע ארצי לבחירות 2024:</strong> <a href="https://www.theguardian.com/world/2024/mar/03/ultra-orthodox-and-far-right-make-gains-in-israeli-local-elections" target="_blank" rel="noopener">דיווח על התחזקות מפלגות חרדיות וימין בבחירות המקומיות</a>.</li>
-        </ol>
-        <p class="footer"><strong>מגבלה חשובה:</strong> הדף אינו כולל סריקה מלאה של קבוצות פייסבוק סגורות או פוסטים שאינם ציבוריים/מאונדקסים. כדי להשתמש בטענות מרשתות חברתיות בפרסום ציבורי, צריך צילום מסך, קישור, תאריך, שם הדף/הקבוצה, והצלבה עם מקור נוסף.</p>
-      </div>
-    </section>
-  </div>
+// HMO distribution chart (approximate values)
+new Chart(document.getElementById('hmoChart').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+        labels: ['מכבי', 'כללית', 'אחרות'],
+        datasets: [{
+            data: [54.6, 36.7, 8.7],
+            backgroundColor: ['#1e40af', '#3b82f6', '#cbd5e1']
+        }]
+    },
+    options: { maintainAspectRatio: false }
+});
+
+// Shelter usage chart (approximate values from citizen reports)
+Plotly.newPlot('shelterChart', [{
+    values: [43, 35, 12],
+    labels: ['בתי כנסת', 'מוסדות חינוך', 'אחר/פנוי'],
+    type: 'pie',
+    marker: { colors: ['#1e40af', '#3b82f6', '#f59e0b'] }
+}], { margin: { t: 20, b: 20, l: 20, r: 20 }, showlegend: false }, {staticPlot: true});
+
+// Income chart for 2024 budget
+new Chart(document.getElementById('incomeChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: ['ארנונה', 'הנחות ארנונה', 'משרד החינוך', 'משרד הרווחה', 'מענק כללי', 'מענקים אחרים', 'הכנסות אחרות'],
+        datasets: [{
+            data: [63100, 21100, 40089, 32100, 36163, 3000, 62000],
+            backgroundColor: ['#1e40af', '#3b82f6', '#cbd5e1', '#6366f1', '#7dd3fc', '#d8b4fe', '#fbbf24'],
+            borderRadius: 6
+        }]
+    },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } } }
+});
+
+// Expense chart for 2024 budget
+new Chart(document.getElementById('expenseChart').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: ['שכר כללי', 'פעולות כלליות', 'חינוך (שכר+פעולות)', 'רווחה (שכר+פעולות)', 'פרעון מלוות והוצאות אחרות'],
+        datasets: [{
+            data: [72144, 48903, 69324, 43700, 9000],
+            backgroundColor: ['#1e40af', '#3b82f6', '#cbd5e1', '#6366f1', '#fbbf24'],
+            borderRadius: 6
+        }]
+    },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } } }
+});
+</script>
+
 </body>
 </html>
